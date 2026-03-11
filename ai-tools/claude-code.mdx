@@ -15,7 +15,13 @@ Set up Claude Code to help you write and maintain your Mintlify documentation.
 <Steps>
 <Step title="Install Claude Code">
   ```bash
-  npm install -g @anthropic-ai/claude-code
+  curl -fsSL https://claude.ai/install.sh | bash
+  ```
+
+  If you previously installed via npm, remove the old version:
+
+  ```bash
+  npm uninstall -g @anthropic-ai/claude-code
   ```
 </Step>
 
