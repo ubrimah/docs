@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Win $1,000 to Dine On Us · inKind × Real Housewives of Austin</title>
+  <meta name="description" content="Enter to win a $1,000 inKind dining credit. New winner every month, announced live on First Thursday in Austin." />
+
+  <!-- Social share -->
+  <meta property="og:title" content="Win a $1,000 inKind dining credit" />
+  <meta property="og:description" content="One Austin diner wins $1,000 every single month. Drop your info, win for free, eat like a Housewife." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /*
+      ─────────────────────────────────────────────────────────────
+      BRAND TOKENS — swap these for the exact hex from inkind.com/press-kit
+      The palette below is an editorial, premium dining base (inKind vibe)
+      with a coral accent + champagne sparkle (Real Housewives of Austin 🪩).
+      ─────────────────────────────────────────────────────────────
+    */
+    :root {
+      --ink:        #14110f;  /* deep near-black base                */
+      --ink-soft:   #1f1b18;  /* raised surface / cards              */
+      --cream:      #f6efe6;  /* warm off-white text                 */
+      --cream-dim:  #b9ad9e;  /* muted text                          */
+      --accent:     #e8543f;  /* inKind-style coral/red accent       */
+      --accent-2:   #d9a84e;  /* champagne gold sparkle              */
+      --line:       rgba(246,239,230,0.12);
+      --radius:     16px;
+      --maxw:       560px;
+      --serif:      "Georgia", "Times New Roman", serif;
+      --sans:       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* soft radial glow behind the hero */
+    .glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 40% at 50% -5%, rgba(232,84,63,0.28), transparent 70%),
+        radial-gradient(50% 30% at 90% 10%, rgba(217,168,78,0.18), transparent 70%);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    }
+
+    /* ── Top brand bar ───────────────────────────────── */
+    .brandbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-bottom: 36px;
+    }
+    .brandbar b { color: var(--cream); font-weight: 700; }
+    .brandbar .x { color: var(--accent); font-weight: 700; }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(40px, 12vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+    }
+    h1 .amt {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .sub {
+      font-size: 18px;
+      color: var(--cream-dim);
+      margin: 0 0 14px;
+      max-width: 38ch;
+    }
+    .sub b { color: var(--cream); font-weight: 600; }
+
+    /* ── Form card ───────────────────────────────────── */
+    .card {
+      background: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-top: 28px;
+      box-shadow: 0 24px 60px -30px rgba(0,0,0,0.8);
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0 0 4px;
+    }
+    .card .note { font-size: 14px; color: var(--cream-dim); margin: 0 0 18px; }
+
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--cream-dim);
+      margin-bottom: 6px;
+    }
+    label .opt { color: var(--cream-dim); opacity: 0.7; font-style: italic; }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      font-size: 16px; /* 16px+ prevents iOS zoom on focus */
+      font-family: var(--sans);
+      color: var(--cream);
+      background: #100d0b;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input::placeholder { color: #6f655a; }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(232,84,63,0.18);
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 18px;
+      font-size: 13px;
+      color: var(--cream-dim);
+    }
+    .consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: 0 0 auto; }
+    .consent a { color: var(--cream); }
+
+    button.cta {
+      width: 100%;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #fff;
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.15s ease;
+    }
+    button.cta:hover { filter: brightness(1.06); }
+    button.cta:active { transform: translateY(1px); }
+    button.cta[disabled] { opacity: 0.6; cursor: default; }
+
+    .micro {
+      text-align: center;
+      font-size: 12px;
+      color: var(--cream-dim);
+      margin-top: 12px;
+    }
+
+    /* ── Success state ───────────────────────────────── */
+    .success { display: none; text-align: center; padding: 10px 4px; }
+    .success.show { display: block; }
+    .success .big { font-size: 46px; line-height: 1; margin-bottom: 10px; }
+    .success h2 { font-family: var(--serif); font-size: 26px; margin: 0 0 8px; }
+    .success p { color: var(--cream-dim); margin: 0 auto; max-width: 34ch; }
+    form.hide { display: none; }
+
+    /* ── How it works ────────────────────────────────── */
+    .section { margin-top: 48px; }
+    .section h3 {
+      font-family: var(--serif);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin: 0 0 18px;
+    }
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      background: var(--ink-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .step .n {
+      flex: 0 0 auto;
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .step .t { font-weight: 600; margin: 2px 0 2px; }
+    .step .d { font-size: 14px; color: var(--cream-dim); margin: 0; }
+
+    /* ── First Thursday callout ──────────────────────── */
+    .ft {
+      margin-top: 28px;
+      padding: 22px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(217,168,78,0.10), rgba(232,84,63,0.06));
+      text-align: center;
+    }
+    .ft .disco { font-size: 30px; }
+    .ft h4 { font-family: var(--serif); font-size: 22px; margin: 8px 0 6px; }
+    .ft p { color: var(--cream-dim); font-size: 15px; margin: 0 auto 16px; max-width: 36ch; }
+    .ft a.ghost {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .ft a.ghost:hover { border-color: var(--accent-2); }
+
+    /* ── Footer / fine print ─────────────────────────── */
+    footer {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--cream-dim);
+      line-height: 1.6;
+    }
+    footer a { color: var(--cream-dim); }
+    footer .handles { margin-bottom: 10px; }
+    footer .handles a { color: var(--cream); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <div class="brandbar">
+      <b>inKind</b> <span class="x">×</span> <span>Real Housewives of Austin</span>
+    </div>
+
+    <span class="eyebrow">Monthly Giveaway · Austin, TX</span>
+    <h1>Win <span class="amt">$1,000</span> to dine on us.</h1>
+    <p class="sub">One Austin diner wins a <b>$1,000 inKind dining credit</b> every single month — and you can win again next month.</p>
+    <p class="sub">Drop your info below. Winner announced live on <b>First Thursday</b>.</p>
+
+    <!-- ── Entry form ─────────────────────────────── -->
+    <section class="card" id="entryCard">
+      <h2>Enter to win</h2>
+      <p class="note">Free to enter. Takes 15 seconds. New winner every month.</p>
+
+      <form id="entryForm" novalidate>
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="Brianna" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile <span class="opt">(optional — we'll text the winner)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(512) 555-0134" />
+        </div>
+
+        <div class="field">
+          <label for="instagram">Instagram handle <span class="opt">(optional)</span></label>
+          <input type="text" id="instagram" name="instagram" autocomplete="off" placeholder="@yourhandle" />
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" name="consent" required />
+          <span>I'm 21+ and agree to receive giveaway + dining updates from inKind and Real Housewives of Austin. No purchase necessary.</span>
+        </label>
+
+        <button type="submit" class="cta" id="submitBtn">Enter to win $1,000 →</button>
+        <p class="micro" id="formMsg">We'll never sell your info. Unsubscribe anytime.</p>
+      </form>
+
+      <div class="success" id="successBox">
+        <div class="big">🥂</div>
+        <h2>You're in!</h2>
+        <p>Keep an eye on your inbox. The next $1,000 winner is announced on First Thursday — and you're entered for every month.</p>
+      </div>
+    </section>
+
+    <!-- ── How it works ──────────────────────────── -->
+    <section class="section">
+      <h3>How it works</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <div>
+            <p class="t">Enter for free</p>
+            <p class="d">Fill out the form above. One entry covers you for the month.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <div>
+            <p class="t">We draw a winner monthly</p>
+            <p class="d">Every month we pick one diner to receive a $1,000 inKind dining credit.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <div>
+            <p class="t">Announced on First Thursday</p>
+            <p class="d">Winners are revealed live with the Real Housewives of Austin. Didn't win? You're auto-entered next month.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── First Thursday ────────────────────────── -->
+    <section class="ft">
+      <div class="disco">🪩</div>
+      <h4>What's First Thursday?</h4>
+      <p>The Real Housewives of Austin's monthly night out — local recs actually worth it, served with a little chaos. That's where we crown each month's winner.</p>
+      <a class="ghost" href="https://posh.vip/series/first-fcking-thursday" target="_blank" rel="noopener">See the next First Thursday →</a>
+    </section>
+
+    <!-- ── Footer ────────────────────────────────── -->
+    <footer>
+      <div class="handles">
+        <a href="https://inkind.com" target="_blank" rel="noopener">inKind</a> &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/realhousewivesofaustin/" target="_blank" rel="noopener">@realhousewivesofaustin</a>
+      </div>
+      No purchase necessary. Must be 21+ and a Texas resident to win. One $1,000 inKind dining
+      credit awarded per month; winner selected at random and notified via email or text.
+      Credit redeemable through the inKind app at participating restaurants. By entering you agree
+      to the official rules and to receive communications from inKind and Real Housewives of Austin.
+      This promotion is not sponsored or endorsed by Instagram or Bravo.
+    </footer>
+  </main>
+
+  <script>
+    /*
+      ─────────────────────────────────────────────────────────────
+      FORM SUBMISSION
+      Set FORM_ENDPOINT to your collector (Formspree, your own API,
+      a Supabase REST insert, etc.). It receives a JSON POST with the
+      entry fields. If left blank, the form still works as a demo and
+      just shows the success state.
+      ─────────────────────────────────────────────────────────────
+    */
+    const FORM_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxxx"
+
+    const form     = document.getElementById("entryForm");
+    const btn      = document.getElementById("submitBtn");
+    const msg      = document.getElementById("formMsg");
+    const success  = document.getElementById("successBox");
+
+    function setError(text) {
+      msg.textContent = text;
+      msg.style.color = "var(--accent)";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const firstName = form.firstName.value.trim();
+      const email     = form.email.value.trim();
+
+      if (!firstName) return setError("Please add your first name.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setError("Please enter a valid email.");
+      if (!form.consent.checked) return setError("Please confirm you're 21+ and agree to enter.");
+
+      const payload = {
+        firstName,
+        email,
+        phone: form.phone.value.trim(),
+        instagram: form.instagram.value.trim(),
+        source: "inkind-rhoa-landing",
+        enteredAt: new Date().toISOString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Entering…";
+      msg.style.color = "var(--cream-dim)";
+      msg.textContent = "";
+
+      try {
+        if (FORM_ENDPOINT) {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Bad response");
+        }
+        // show success
+        form.classList.add("hide");
+        success.classList.add("show");
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Enter to win $1,000 →";
+        setError("Something went wrong — please try again.");
+      }
+    });
+  </script>
+</body>
+</html>
